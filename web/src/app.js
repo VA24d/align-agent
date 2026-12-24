@@ -109,7 +109,8 @@ function render() {
     ? 'Showing what the engine in your browser just produced.'
     : 'Showing the run recorded when this page was built.';
   const status = step ? `${step.say}${step.refusal ? ' ALIGN refused the command.' : step.notice ? ' ALIGN added a notice.' : ''}` : run.task;
-  $('[data-announce]').textContent = `${$('[data-position]').textContent}. ${status}`;
+  const end = verdict.hidden ? '' : ` ${verdict.querySelector('strong').textContent}`;
+  $('[data-announce]').textContent = `${$('[data-position]').textContent}. ${status}${end}`;
 }
 
 function go(change) {
@@ -287,5 +288,8 @@ Promise.all(
     showPane('agent');
     render();
   },
-  (error) => console.error(error), // the text version below stays open
+  (error) => {
+    console.error(error);
+    $('[data-load-error]').hidden = false; // the text version below stays open
+  },
 );
