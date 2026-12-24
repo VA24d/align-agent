@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>ALIGN demo · Vijay Aravynthan</title>
+    <meta name="description" content="Watch a scripted coding agent make a stale edit, then watch the ALIGN engine catch it." />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+    <script type="application/json" id="manifest">$manifest</script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="/">Vijay Aravynthan</a>
+      <button type="button" class="js-only plain" data-theme-button>Change theme</button>
+    </header>
+    <main>
+      <h1>ALIGN</h1>
+      <p class="lead">
+        A coding agent edits a file through what it last saw of it. When its own commands change the file, that picture goes
+        stale. Here are three ways an edit then goes wrong, with ALIGN off and on.
+      </p>
+      <p>
+        ALIGN stops one kind of command: an in-place edit aimed at line numbers the agent has not seen as they are now. In
+        every other case it lets the command run and adds what changed to the output.
+      </p>
+      <p class="mute">The agent is a script. The engine is real: every ALIGN message here came from running align-agent $version.</p>
+
+      <div class="demo" data-demo hidden>
+        <fieldset class="scenarios">
+          <legend>Scenario</legend>
+          $scenarios
+        </fieldset>
+        <p class="task">The task: <span data-task></span></p>
+        <div class="player">
+          <div class="controls">
+            <button type="button" role="switch" aria-checked="false" class="switch" data-align>
+              <span class="track" aria-hidden="true"></span>ALIGN <span data-align-state aria-hidden="true">off</span>
+            </button>
+            <div class="steps">
+              <button type="button" data-back>Back</button>
+              <span class="position" data-position></span>
+              <button type="button" data-next>Next</button>
+            </div>
+          </div>
+          <p class="visually-hidden" role="status" data-announce></p>
+
+          <div class="tabs" role="tablist" aria-label="Which side to show">
+            <button type="button" role="tab" id="tab-agent" aria-controls="pane-agent" data-tab="agent">Agent</button>
+            <button type="button" role="tab" id="tab-file" aria-controls="pane-file" data-tab="file">
+              Real file<span data-changed hidden> (changed)</span>
+            </button>
+          </div>
+          <p class="verdict" data-verdict hidden></p>
+          <div class="stage">
+            <section class="pane agent" id="pane-agent" aria-labelledby="h-agent">
+              <h2 id="h-agent">The agent's terminal</h2>
+              <div class="terminal" data-terminal tabindex="0" role="region" aria-label="Terminal"></div>
+              <h2>What it believes <code data-path></code> says</h2>
+              <p class="mute note" data-held-note></p>
+              <ol class="file" data-held></ol>
+            </section>
+            <section class="pane real" id="pane-file" aria-labelledby="h-file">
+              <h2 id="h-file">The real <code data-path></code></h2>
+              <ol class="file" data-file></ol>
+            </section>
+          </div>
+        </div>
+
+        <section class="live" aria-labelledby="h-live">
+          <h2 id="h-live">Run it live</h2>
+          <p>Load the same Python engine into this page and repeat the scenario. It runs on your device.</p>
+          <button type="button" data-live>Run it live (downloads $size)</button>
+          <progress data-progress max="1" value="0" hidden aria-label="Loading the engine"></progress>
+          <p role="status" data-live-status></p>
+          <p class="mute" data-source></p>
+        </section>
+      </div>
+
+      <details class="transcript" data-transcript open>
+        <summary>All three scenarios as text</summary>
+        $transcript
+      </details>
+
+      <footer>
+        <p>
+          <a href="https://github.com/VA24d/align-agent">Code on GitHub</a>. Raghu Babu Reddy Y and I wrote the tool paper,
+          <cite>ALIGN: A Tool for Finding and Preventing Stale Edits in Coding Agents</cite>. It is accepted to the Tools and
+          Demo track of ICSE 2027.
+        </p>
+        <p><a href="licenses.txt">Licences</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
