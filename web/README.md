@@ -58,6 +58,8 @@ when started by hand, and Pages has to be set to "GitHub Actions" in the reposit
 | This demo and the ALIGN engine | Apache 2.0 (`../LICENSE`, `../NOTICE`) |
 | Pyodide 314.0.8 | MPL 2.0 |
 | CPython, inside Pyodide | PSF License 2 |
+| Libraries compiled into Pyodide (zlib, bzip2, liblzma, zstd, Expat, libmpdec, libffi, mimalloc, musl) | their own, texts in `licences/` |
+| SQLite, Emscripten runtime, HACL*, inside Pyodide | named with a link; texts not included |
 | Instrument Sans and Newsreader fonts | SIL OFL 1.1 |
 | Playwright, for tests only | Apache 2.0 |
 | black and pytest, for tests only | MIT |

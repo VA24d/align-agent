@@ -102,16 +102,36 @@ def transcript(scenarios):
     return "\n".join(out)
 
 
+# Pyodide 314.0.8 and what its pyodide.asm.wasm has compiled into it: (heading, file in web/licences).
+BUNDLED = [
+    ("Pyodide 314.0.8, Mozilla Public License 2.0.\nSource: https://github.com/pyodide/pyodide/tree/314.0.8",
+     "mpl-2.0.txt"),
+    ("CPython 3.14.2 and its standard library (inside Pyodide), Python Software Foundation License 2:", "psf.txt"),
+    ("zlib 1.3.1:", "zlib.txt"),
+    ("bzip2 and libbzip2 1.0.6:", "bzip2.txt"),
+    ("XZ Utils (liblzma), 0BSD:", "xz.txt"),
+    ("Zstandard (libzstd):", "zstd.txt"),
+    ("Expat 2.7.3:", "expat.txt"),
+    ("libmpdec (mpdecimal):", "mpdecimal.txt"),
+    ("libffi:", "libffi.txt"),
+    ("mimalloc:", "mimalloc.txt"),
+    ("musl, the C library that Emscripten builds in:", "musl.txt"),
+    ("SQLite: public domain. https://sqlite.org/copyright.html", None),
+    ("Emscripten runtime, MIT or University of Illinois/NCSA licence.\n"
+     "Licence text: https://github.com/emscripten-core/emscripten/blob/main/LICENSE", None),
+    ("HACL* (the hash functions in CPython), MIT licence.\n"
+     "Licence text: https://github.com/hacl-star/hacl-star/blob/main/LICENSE", None),
+]
+
+
 def licences():
     parts = [
         "ALIGN demo: licences of what this page ships.\n",
         "align-agent (the engine and this demo), Apache License 2.0:\n\n" + (REPO / "LICENSE").read_text(),
         (REPO / "NOTICE").read_text(),
-        "Pyodide 314.0.8, Mozilla Public License 2.0. Source: https://github.com/pyodide/pyodide/tree/314.0.8\n"
-        "Licence text: https://www.mozilla.org/en-US/MPL/2.0/\n",
-        "CPython and its standard library (inside Pyodide), Python Software Foundation License 2:\n"
-        "https://docs.python.org/3.14/license.html\n",
     ]
+    for heading, file in BUNDLED:
+        parts.append(f"{heading}\n\n" + (WEB / "licences" / file).read_text(encoding="utf-8") if file else heading)
     for package in ("instrument-sans", "newsreader"):
         text = (MODULES / "@fontsource-variable" / package / "LICENSE").read_text()
         parts.append(f"{package} font, SIL Open Font License 1.1:\n\n{text}")
