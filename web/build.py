@@ -117,10 +117,8 @@ BUNDLED = [
     ("mimalloc:", "mimalloc.txt"),
     ("musl, the C library that Emscripten builds in:", "musl.txt"),
     ("SQLite: public domain. https://sqlite.org/copyright.html", None),
-    ("Emscripten runtime, MIT or University of Illinois/NCSA licence.\n"
-     "Licence text: https://github.com/emscripten-core/emscripten/blob/main/LICENSE", None),
-    ("HACL* (the hash functions in CPython), MIT licence.\n"
-     "Licence text: https://github.com/hacl-star/hacl-star/blob/main/LICENSE", None),
+    ("Emscripten runtime:", "emscripten.txt"),
+    ("HACL* (the hash functions in CPython):", "hacl.txt"),
 ]
 
 
