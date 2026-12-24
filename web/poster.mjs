@@ -20,7 +20,11 @@ try {
   await page.getByRole('switch', { name: 'ALIGN' }).click();
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.locator('.align.refusal').waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  // Boxes are measured from the top of the page, so go back there after the clicks.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    scrollTo(0, 0);
+  });
   // From the task line down to the end of the terminal, so no line of text is cut.
   const top = await page.locator('.task').boundingBox();
   const bottom = await page.locator('[data-terminal]').boundingBox();

@@ -71,6 +71,9 @@ p {
 .mute {
   color: var(--mute);
 }
+main > p + p {
+  margin-top: var(--space-3);
+}
 a {
   color: inherit;
   text-decoration-color: var(--accent);
