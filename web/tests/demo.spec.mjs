@@ -42,6 +42,31 @@ test('with ALIGN off every file ends wrong, with it on every file ends right', a
   expect(seen.errors).toEqual([]);
 });
 
+test('the verdict is announced on the last step', async ({ page }) => {
+  await open(page);
+  const announce = page.locator('[data-announce]');
+  await expect(announce).not.toContainText('The file is');
+  await toEnd(page);
+  await expect(announce).toContainText('The file is wrong.');
+  await align(page).click();
+  await toEnd(page);
+  await expect(announce).toContainText('The file is right.');
+});
+
+test('a run that cannot be fetched is said, and the text stays open', async ({ page }) => {
+  await page.route('**/data/*.json', (route) => route.abort());
+  await page.goto('./');
+  await expect(page.getByRole('alert')).toContainText('The demo did not load.');
+  await expect(page.locator('[data-transcript]')).toHaveAttribute('open', '');
+});
+
+test('the licence file carries the texts of what Pyodide has built in', async ({ request }) => {
+  const text = await (await request.get('licenses.txt')).text();
+  for (const part of ['Mozilla Public License, version 2.0', 'PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2',
+    'Jean-loup Gailly', 'Julian R Seward', 'Thai Open Source', 'Stefan Krah', 'Anthony Green', 'Daan Leijen', 'Rich Felker'])
+    expect(text).toContain(part);
+});
+
 test('steps go forward and back', async ({ page }) => {
   await open(page);
   const position = page.locator('[data-position]');
