@@ -1,3 +1,4 @@
+/* Copied from the va24d site's src/styles/tokens.css, so the demo matches it. */
 /* Colours, type and spacing. tests/unit/contrast.test.ts checks every colour pair. */
 
 :root {
@@ -10,9 +11,7 @@
   --line: #dedcd7;
   --accent: #1f55e0;
   --accent-text: var(--accent);
-  --on-accent: #ffffff;
   --accent-2: var(--accent);
-  --accent-fill: var(--accent);
   /* In the drawings: the ink that shows movement. */
   --motion: var(--ink);
   --glow: none;
@@ -27,9 +26,10 @@
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-post: 1.25rem;
-  --text-lg: 1.375rem;
-  --text-xl: clamp(1.625rem, 1.4rem + 1vw, 2.125rem);
-  --text-2xl: clamp(2.75rem, 1.7rem + 4.4vw, 5rem);
+  /* Three sizes of heading on every page: an item, a section and the page's title. */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-2xl: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -41,10 +41,9 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  --radius: 0.375rem;
+  --radius: 0.5rem;
   --stroke: 2.6px;
   --lean: -14deg;
-  --edge-height: 11rem;
 }
 
 /* The system setting applies until the visitor picks a theme. Keep both dark blocks the same. */
@@ -52,26 +51,24 @@
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --bg: #15171a;
-    --surface: #1e2125;
+    --bg: #000000;
+    --surface: #121417;
     --ink: #f2f1ee;
     --mute: #a4a9b1;
-    --line: #363a40;
+    --line: #2e3238;
     --accent: #7ea6ff;
-    --on-accent: #15171a;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #15171a;
-  --surface: #1e2125;
+  --bg: #000000;
+  --surface: #121417;
   --ink: #f2f1ee;
   --mute: #a4a9b1;
-  --line: #363a40;
+  --line: #2e3238;
   --accent: #7ea6ff;
-  --on-accent: #15171a;
 }
 
 :root[data-theme='neon'] {
@@ -85,9 +82,7 @@
   --accent: #ff2d95;
   /* Lighter than --accent: small text also has to read on the haze with the scale texture over it. */
   --accent-text: #ff64b1;
-  --on-accent: #0b0614;
   --accent-2: #00f0ff;
-  --accent-fill: linear-gradient(100deg, #ff2d95, #c86bff);
   --motion: var(--accent-2);
   --glow: drop-shadow(0 0 5px rgb(255 45 149 / 55%));
   --glow-text: 0 0 22px rgb(255 45 149 / 45%);
@@ -126,9 +121,7 @@
     --line: CanvasText;
     --accent: CanvasText;
     --accent-text: CanvasText;
-    --on-accent: Canvas;
     --accent-2: CanvasText;
-    --accent-fill: CanvasText;
     --motion: CanvasText;
     --glow: none;
     --glow-text: none;

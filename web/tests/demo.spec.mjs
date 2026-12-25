@@ -241,3 +241,24 @@ test('keeps nothing but the shared theme, and installs no worker', async ({ page
   expect(keys.filter((key) => key !== 'va:theme' && !key.startsWith('align-agent:'))).toEqual([]);
   expect(await page.evaluate(async () => (await navigator.serviceWorker?.getRegistrations())?.length ?? 0)).toBe(0);
 });
+
+test('in a frame on the site only the demo shows, and it follows the site\'s theme', async ({ page }) => {
+  await page.goto('licenses.txt'); // any page of the same origin can hold the frame
+  await page.setContent('<iframe src="./?embed" width="700" height="900"></iframe>');
+  const frame = page.frameLocator('iframe');
+  await expect(frame.locator('[data-demo]')).toBeVisible();
+  for (const part of ['.top', '.intro', '[data-transcript]', 'footer']) await expect(frame.locator(part)).toBeHidden();
+  for (const theme of ['dark', 'neon', 'light']) {
+    await page.evaluate((value) => localStorage.setItem('va:theme', value), theme);
+    await expect(frame.locator('html')).toHaveAttribute('data-theme', theme);
+  }
+  await page.evaluate(() => localStorage.removeItem('va:theme'));
+  await expect(frame.locator('html')).not.toHaveAttribute('data-theme');
+});
+
+test('a frame whose runs cannot be fetched still shows them as text', async ({ page }) => {
+  await page.route('**/data/*.json', (route) => route.abort());
+  await page.goto('./?embed');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.locator('[data-transcript]')).toBeVisible();
+});

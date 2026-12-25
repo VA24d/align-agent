@@ -71,7 +71,7 @@ p {
 .mute {
   color: var(--mute);
 }
-main > p + p {
+.intro p + p {
   margin-top: var(--space-3);
 }
 a {
@@ -437,4 +437,35 @@ footer {
     display: flex;
     flex-direction: column;
   }
+}
+
+/* In a frame on the site's page: only the demo, as wide as the frame, and no taller than it has to be. */
+[data-embed] {
+  background: transparent;
+}
+[data-embed] :is(.top, .intro, footer, .demo:not([hidden]) + .transcript) {
+  display: none;
+}
+[data-embed] h1 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+[data-embed] main {
+  max-width: none;
+  padding: var(--space-2);
+}
+[data-embed] .demo {
+  margin-top: 0;
+}
+[data-embed] .live {
+  margin-top: var(--space-5);
+}
+/* The frame grows with its content, so the steps keep one height and nothing below them jumps. */
+[data-embed] .terminal {
+  height: 18rem;
+}
+[data-embed] .controls {
+  position: static;
+  order: 0;
+  background: none;
 }

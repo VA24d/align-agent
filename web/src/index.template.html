@@ -18,11 +18,14 @@
   </head>
   <body>
     <header class="top">
-      <a href="/">Vijay Aravynthan</a>
+      <nav aria-label="Breadcrumb">
+        <a href="/">Vijay Aravynthan</a> <span aria-hidden="true">/</span> <a href="/projects/align/">ALIGN</a>
+      </nav>
       <button type="button" class="js-only plain" data-theme-button>Change theme</button>
     </header>
     <main>
       <h1>ALIGN</h1>
+      <div class="intro">
       <p class="lead">
         A coding agent edits a file through what it last saw of it. When its own commands change the file, that picture goes
         stale. Here are three ways an edit then goes wrong, with ALIGN off and on.
@@ -32,6 +35,7 @@
         every other case it lets the command run and adds what changed to the output.
       </p>
       <p class="mute">The agent is a script. The engine is real: every ALIGN message here came from running align-agent $version.</p>
+      </div>
 
       <p role="alert" data-load-error hidden>The demo did not load. Reload to try again. The text version is below.</p>
 

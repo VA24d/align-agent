@@ -49,6 +49,8 @@ when started by hand, and Pages has to be set to "GitHub Actions" in the reposit
   the `.gz` files itself. `pyodide.asm.mjs` (1.25 MB) relies on the host compressing JavaScript.
 - The security policy allows only this site, plus `'wasm-unsafe-eval'` for Pyodide.
 - The only key the page stores is `va:theme`, shared with the rest of the site.
+- `?embed` leaves out the header, the introduction and the footer. The project's page on my site shows the demo in a
+  frame that way.
 - A change to the engine changes the recorded messages. The tests say which claims still hold.
 
 ## Licences
